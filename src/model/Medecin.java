@@ -1,28 +1,36 @@
 package model;
 
-public class Medecin extends Staff {
+/**
+ * Classe Medecin - Hérite d'Utilisateur avec données spécifiques au médecin
+ */
+public class Medecin extends Utilisateur {
     private String specialite;
-    private AgendaMensuel agendaMensuel;//crrer a plus tard
-    public Medecin(){
+    private String numeroLicence;
+    private String telephone;
+    private double tarifConsultation;
+
+    public Medecin() {
         super();
     }
-    public Medecin(String nom, String email, String password, String matricule, String telephone, String specialite) {
-        super(nom, email, password, matricule, telephone);
-        this.specialite = specialite;
-    }
-    public String getSpecialite() {
-        return specialite;
-    }
-    public void setSpecialite(String specialite) {
+
+    public Medecin(String nom, String email, String password, String specialite) {
+        super(nom, email, password);
         this.specialite = specialite;
     }
 
-    public AgendaMensuel getAgendaMensuel() {
-        return agendaMensuel;
-    }
-    public void setAgendaMensuel(AgendaMensuel agendaMensuel){
-        this.agendaMensuel=agendaMensuel;
-    }
+    // Getters and Setters
+    public String getSpecialite() { return specialite; }
+    public void setSpecialite(String specialite) { this.specialite = specialite; }
+
+    public String getNumeroLicence() { return numeroLicence; }
+    public void setNumeroLicence(String numeroLicence) { this.numeroLicence = numeroLicence; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public double getTarifConsultation() { return tarifConsultation; }
+    public void setTarifConsultation(double tarifConsultation) { this.tarifConsultation = tarifConsultation; }
+
     @Override
     public String toString() {
         return "Medecin{" +
@@ -30,8 +38,6 @@ public class Medecin extends Staff {
                 ", nom='" + nom + '\'' +
                 ", email='" + email + '\'' +
                 ", specialite='" + specialite + '\'' +
-                ", matricule='" + matricule + '\'' +
                 '}';
     }
 }
-

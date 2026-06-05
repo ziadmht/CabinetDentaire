@@ -2,25 +2,39 @@ package model;
 
 import java.time.LocalDateTime;
 
+/**
+ * Classe Rdv - Représente un rendez-vous
+ */
 public class Rdv extends BaseEntity {
-
-    private LocalDateTime dateHeure;
-    private String statut;      // PLANIFIE, CONFIRME, ANNULE, TERMINE
+    private int patientId;
+    private int medecinId;
+    private LocalDateTime dateRdv;
+    private String statut; // EN_ATTENTE, CONFIRME, ANNULE, TERMINE
     private String motif;
-    private Patient patient;
-    private Medecin medecin;
+    private String notes;
 
-    public Rdv() {}
-
-    public Rdv(LocalDateTime dateHeure, Patient patient, Medecin medecin) {
-        this.dateHeure = dateHeure;
-        this.patient = patient;
-        this.medecin = medecin;
-        this.statut = "PLANIFIE";
+    public Rdv() {
+        super();
+        this.statut = "EN_ATTENTE";
     }
 
-    public LocalDateTime getDateHeure() { return dateHeure; }
-    public void setDateHeure(LocalDateTime dateHeure) { this.dateHeure = dateHeure; }
+    public Rdv(int patientId, int medecinId, LocalDateTime dateRdv, String motif) {
+        this();
+        this.patientId = patientId;
+        this.medecinId = medecinId;
+        this.dateRdv = dateRdv;
+        this.motif = motif;
+    }
+
+    // Getters and Setters
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
+
+    public int getMedecinId() { return medecinId; }
+    public void setMedecinId(int medecinId) { this.medecinId = medecinId; }
+
+    public LocalDateTime getDateRdv() { return dateRdv; }
+    public void setDateRdv(LocalDateTime dateRdv) { this.dateRdv = dateRdv; }
 
     public String getStatut() { return statut; }
     public void setStatut(String statut) { this.statut = statut; }
@@ -28,20 +42,17 @@ public class Rdv extends BaseEntity {
     public String getMotif() { return motif; }
     public void setMotif(String motif) { this.motif = motif; }
 
-    public Patient getPatient() { return patient; }
-    public void setPatient(Patient patient) { this.patient = patient; }
-
-    public Medecin getMedecin() { return medecin; }
-    public void setMedecin(Medecin medecin) { this.medecin = medecin; }
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
 
     @Override
     public String toString() {
         return "Rdv{" +
                 "id=" + id +
-                ", dateHeure=" + dateHeure +
+                ", patientId=" + patientId +
+                ", medecinId=" + medecinId +
+                ", dateRdv=" + dateRdv +
                 ", statut='" + statut + '\'' +
-                ", patient=" + (patient != null ? patient.getNom() : "null") +
-                ", medecin=" + (medecin != null ? medecin.getNom() : "null") +
                 '}';
     }
 }

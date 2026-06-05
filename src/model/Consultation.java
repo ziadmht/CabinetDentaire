@@ -1,24 +1,41 @@
 package model;
+
 import java.time.LocalDateTime;
-public class Consultation extends BaseEntity{
+
+/**
+ * Classe Consultation - Représente une consultation médicale
+ */
+public class Consultation extends BaseEntity {
+    private int patientId;
+    private int medecinId;
     private LocalDateTime dateConsultation;
-    private String statut;// PLANIFIEE, TERMINEE, ANNULEE\
     private String diagnostic;
     private String observations;
-    private DossierMedical dossierMedical;
-    //constructeur et constructeur parametrer
-    public Consultation() {}
-    public Consultation(LocalDateTime dateConsultation, String status, DossierMedical dossierMedical) {
-        this.dateConsultation = dateConsultation;
-        this.statut= statut;
-        this.dossierMedical = dossierMedical;
+    private String traitement;
+    private double montantConsultation;
+
+    public Consultation() {
+        super();
+        this.dateConsultation = LocalDateTime.now();
+        this.montantConsultation = 0.0;
     }
+
+    public Consultation(int patientId, int medecinId, String diagnostic) {
+        this();
+        this.patientId = patientId;
+        this.medecinId = medecinId;
+        this.diagnostic = diagnostic;
+    }
+
+    // Getters and Setters
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
+
+    public int getMedecinId() { return medecinId; }
+    public void setMedecinId(int medecinId) { this.medecinId = medecinId; }
 
     public LocalDateTime getDateConsultation() { return dateConsultation; }
     public void setDateConsultation(LocalDateTime dateConsultation) { this.dateConsultation = dateConsultation; }
-
-    public String getStatut() { return statut; }
-    public void setStatut(String statut) { this.statut = statut; }
 
     public String getDiagnostic() { return diagnostic; }
     public void setDiagnostic(String diagnostic) { this.diagnostic = diagnostic; }
@@ -26,15 +43,19 @@ public class Consultation extends BaseEntity{
     public String getObservations() { return observations; }
     public void setObservations(String observations) { this.observations = observations; }
 
-    public DossierMedical getDossierMedical() { return dossierMedical; }
-    public void setDossierMedical(DossierMedical dossierMedical) { this.dossierMedical = dossierMedical; }
+    public String getTraitement() { return traitement; }
+    public void setTraitement(String traitement) { this.traitement = traitement; }
+
+    public double getMontantConsultation() { return montantConsultation; }
+    public void setMontantConsultation(double montantConsultation) { this.montantConsultation = montantConsultation; }
 
     @Override
     public String toString() {
         return "Consultation{" +
                 "id=" + id +
-                ", dateConsultation=" + dateConsultation +
-                ", statut='" + statut + '\'' +
+                ", patientId=" + patientId +
+                ", medecinId=" + medecinId +
+                ", date=" + dateConsultation +
                 ", diagnostic='" + diagnostic + '\'' +
                 '}';
     }

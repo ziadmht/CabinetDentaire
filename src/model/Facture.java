@@ -2,28 +2,36 @@ package model;
 
 import java.time.LocalDate;
 
+/**
+ * Classe Facture - Représente une facture patient
+ */
 public class Facture extends BaseEntity {
-
-    private String numero;
+    private int patientId;
     private LocalDate dateFacture;
     private double montantTotal;
     private double montantPaye;
-    private String statut;      // PAYEE, IMPAYEE, PARTIELLE
-    private Consultation consultation;
+    private double montantRestant;
+    private String statut; // PAYEE, EN_ATTENTE, PARTIELLE
+    private String description;
+    private LocalDate dateEcheance;
 
-    public Facture() {}
-
-    public Facture(String numero, Consultation consultation) {
-        this.numero = numero;
+    public Facture() {
+        super();
         this.dateFacture = LocalDate.now();
-        this.consultation = consultation;
-        this.montantTotal = 0;
-        this.montantPaye = 0;
-        this.statut = "IMPAYEE";
+        this.statut = "EN_ATTENTE";
+        this.montantPaye = 0.0;
     }
 
-    public String getNumero() { return numero; }
-    public void setNumero(String numero) { this.numero = numero; }
+    public Facture(int patientId, double montantTotal) {
+        this();
+        this.patientId = patientId;
+        this.montantTotal = montantTotal;
+        this.montantRestant = montantTotal;
+    }
+
+    // Getters and Setters
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
 
     public LocalDate getDateFacture() { return dateFacture; }
     public void setDateFacture(LocalDate dateFacture) { this.dateFacture = dateFacture; }
@@ -32,19 +40,23 @@ public class Facture extends BaseEntity {
     public void setMontantTotal(double montantTotal) { this.montantTotal = montantTotal; }
 
     public double getMontantPaye() { return montantPaye; }
-    public void setMontantPaye(double montantPaye) {
+    public void setMontantPaye(double montantPaye) { 
         this.montantPaye = montantPaye;
+        this.montantRestant = this.montantTotal - montantPaye;
         updateStatut();
     }
 
+    public double getMontantRestant() { return montantRestant; }
+    public void setMontantRestant(double montantRestant) { this.montantRestant = montantRestant; }
+
     public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
 
-    public Consultation getConsultation() { return consultation; }
-    public void setConsultation(Consultation consultation) { this.consultation = consultation; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public double getResteAPayer() {
-        return montantTotal - montantPaye;
-    }
+    public LocalDate getDateEcheance() { return dateEcheance; }
+    public void setDateEcheance(LocalDate dateEcheance) { this.dateEcheance = dateEcheance; }
 
     private void updateStatut() {
         if (montantPaye >= montantTotal) {
@@ -52,7 +64,7 @@ public class Facture extends BaseEntity {
         } else if (montantPaye > 0) {
             this.statut = "PARTIELLE";
         } else {
-            this.statut = "IMPAYEE";
+            this.statut = "EN_ATTENTE";
         }
     }
 
@@ -60,10 +72,10 @@ public class Facture extends BaseEntity {
     public String toString() {
         return "Facture{" +
                 "id=" + id +
-                ", numero='" + numero + '\'' +
+                ", patientId=" + patientId +
                 ", montantTotal=" + montantTotal +
-                ", resteAPayer=" + getResteAPayer() +
                 ", statut='" + statut + '\'' +
+                ", dateFacture=" + dateFacture +
                 '}';
     }
 }
