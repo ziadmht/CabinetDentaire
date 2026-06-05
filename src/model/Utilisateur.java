@@ -1,82 +1,69 @@
 package model;
+
 import java.util.ArrayList;
 import java.util.List;
-public class Utilisateur extends BaseEntity{
-    //Attributs
+
+/**
+ * Classe Utilisateur - Classe de base pour tous les utilisateurs du système
+ */
+public class Utilisateur extends BaseEntity {
     protected String nom;
     protected String email;
     protected String password;
     protected List<Role> roles;
-    //constructeur par defaut
+    protected boolean actif;
+
     public Utilisateur() {
-        this.roles=new ArrayList<>();
+        super();
+        this.roles = new ArrayList<>();
+        this.actif = true;
     }
-    //constructeur avec parametre
+
     public Utilisateur(String nom, String email, String password) {
-        this.nom=nom;
-        this.email=email;
-        this.password=password;
-        this.roles=new ArrayList<>();
-    }
-    // Getters et Setters
-    public String getNom() {
-        return nom;
-    }
-
-    public void setNom(String nom) {
+        this();
         this.nom = nom;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
         this.password = password;
     }
 
-    public List<Role> getRoles() {
-        return roles;
+    // Getters and Setters
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public List<Role> getRoles() { return roles; }
+    public void setRoles(List<Role> roles) { this.roles = roles; }
+
+    public void addRole(Role role) {
+        if (!this.roles.contains(role)) {
+            this.roles.add(role);
+        }
     }
 
-    public void setRoles(List<Role> roles) {
-        //  Protection comme dans Role
-        this.roles = (roles != null) ? new ArrayList<>(roles) : new ArrayList<>();
+    public boolean isActif() { return actif; }
+    public void setActif(boolean actif) { this.actif = actif; }
+
+    public boolean hasRole(String roleName) {
+        return roles.stream().anyMatch(r -> r.getNom().equals(roleName));
     }
-    //ajouter role
-    public void addRole(Role role){
-        if(this.roles==null){
-            this.roles=new ArrayList<>();
-        }
-        this.roles.add(role);
-    }
-    // Vérifier si l'utilisateur a un privilège (parmi tous ses rôles)
+
     public boolean hasPrivilege(String privilege) {
-        if (roles == null) return false;
-        return roles.stream().anyMatch(role -> role.hasPrivilege(privilege));
+        return roles.stream()
+                .anyMatch(r -> r.getPrivileges().contains(privilege));
     }
+
     @Override
-    //Parcourt la liste (stream())
-    //Récupère le libelle de chaque Role
-    //Transforme en liste → [Admin, User, ...]
-    //Sinon :
-    //Affiche "[]"
     public String toString() {
         return "Utilisateur{" +
                 "id=" + id +
                 ", nom='" + nom + '\'' +
                 ", email='" + email + '\'' +
-                ", roles=" + (roles != null ? roles.stream().map(Role::getLibelle).toList() : "[]") +
-                ", dateCreation=" + dateCreation +
-                ", creePar='" + creePar + '\'' +
+                ", roles=" + roles +
                 '}';
     }
 }

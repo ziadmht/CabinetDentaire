@@ -1,53 +1,57 @@
 package model;
-import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
-public class AgendaMensuel extends BaseEntity {
 
+import java.time.YearMonth;
+
+/**
+ * Classe AgendaMensuel - Agenda mensuel du cabinet
+ */
+public class AgendaMensuel extends BaseEntity {
     private YearMonth mois;
-    private int annee;
-    private Medecin medecin;
-    private List<Rdv> rdvs;
+    private int medecinId;
+    private String horairesOuverture;
+    private String horairesInfermeture;
+    private String joursFerier;
+    private int capaciteMensuelle;
+    private int rdvPreses;
 
     public AgendaMensuel() {
-        this.rdvs = new ArrayList<>();
+        super();
+        this.mois = YearMonth.now();
     }
 
-    public AgendaMensuel(YearMonth mois, Medecin medecin) {
+    public AgendaMensuel(YearMonth mois, int medecinId) {
+        this();
         this.mois = mois;
-        this.annee = mois.getYear();
-        this.medecin = medecin;
-        this.rdvs = new ArrayList<>();
+        this.medecinId = medecinId;
     }
 
     public YearMonth getMois() { return mois; }
-    public void setMois(YearMonth mois) {
-        this.mois = mois;
-        this.annee = mois.getYear();
-    }
+    public void setMois(YearMonth mois) { this.mois = mois; }
 
-    public int getAnnee() { return annee; }
-    public void setAnnee(int annee) { this.annee = annee; }
+    public int getMedecinId() { return medecinId; }
+    public void setMedecinId(int medecinId) { this.medecinId = medecinId; }
 
-    public Medecin getMedecin() { return medecin; }
-    public void setMedecin(Medecin medecin) { this.medecin = medecin; }
+    public String getHorairesOuverture() { return horairesOuverture; }
+    public void setHorairesOuverture(String horairesOuverture) { this.horairesOuverture = horairesOuverture; }
 
-    public List<Rdv> getRdvs() { return rdvs; }
-    public void setRdvs(List<Rdv> rdvs) {
-        this.rdvs = (rdvs != null) ? new ArrayList<>(rdvs) : new ArrayList<>();
-    }
+    public String getHorairesInfermeture() { return horairesInfermeture; }
+    public void setHorairesInfermeture(String horairesInfermeture) { this.horairesInfermeture = horairesInfermeture; }
 
-    public void addRdv(Rdv rdv) {
-        this.rdvs.add(rdv);
-    }
+    public String getJoursFerier() { return joursFerier; }
+    public void setJoursFerier(String joursFerier) { this.joursFerier = joursFerier; }
+
+    public int getCapaciteMensuelle() { return capaciteMensuelle; }
+    public void setCapaciteMensuelle(int capaciteMensuelle) { this.capaciteMensuelle = capaciteMensuelle; }
+
+    public int getRdvPreses() { return rdvPreses; }
+    public void setRdvPreses(int rdvPreses) { this.rdvPreses = rdvPreses; }
 
     @Override
     public String toString() {
         return "AgendaMensuel{" +
                 "id=" + id +
                 ", mois=" + mois +
-                ", medecin=" + (medecin != null ? medecin.getNom() : "null") +
-                ", nbRdvs=" + rdvs.size() +
+                ", medecinId=" + medecinId +
                 '}';
     }
 }

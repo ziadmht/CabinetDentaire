@@ -1,44 +1,56 @@
 package model;
-import java.util.List;
-import java.util.ArrayList;
-import java.time.LocalDate;
-public class Ordonnance extends BaseEntity{
-    private LocalDate dateOrdonnance;
-    private String instructions;
-    private DossierMedical dossierMedical;
-    private List<Prescription> prescriptions;
-    public Ordonnance(){
-        this.prescriptions=new ArrayList<>();
-    }
-    public Ordonnance(LocalDate dateOrdonnance, DossierMedical dossierMedical) {
-        this.dateOrdonnance = dateOrdonnance;
-        this.dossierMedical = dossierMedical;
-        this.prescriptions = new ArrayList<>();
-    }
-    public LocalDate getDateOrdonnance() { return dateOrdonnance; }
-    public void setDateOrdonnance(LocalDate dateOrdonnance) { this.dateOrdonnance = dateOrdonnance; }
 
-    public String getInstructions() { return instructions; }
-    public void setInstructions(String instructions) { this.instructions = instructions; }
+/**
+ * Classe Ordonnance - Représente une ordonnance médicale
+ */
+public class Ordonnance extends BaseEntity {
+    private int consultationId;
+    private int medecinId;
+    private int patientId;
+    private String medicamentsPrescrits;
+    private String posologie;
+    private String duree;
+    private String notes;
 
-    public DossierMedical getDossierMedical() { return dossierMedical; }
-    public void setDossierMedical(DossierMedical dossierMedical) { this.dossierMedical = dossierMedical; }
-
-    public List<Prescription> getPrescriptions() { return prescriptions; }
-    public void setPrescriptions(List<Prescription> prescriptions) {
-        this.prescriptions = (prescriptions != null) ? new ArrayList<>(prescriptions) : new ArrayList<>();
+    public Ordonnance() {
+        super();
     }
 
-    public void addPrescription(Prescription prescription) {
-        this.prescriptions.add(prescription);
+    public Ordonnance(int consultationId, int medecinId, int patientId) {
+        this();
+        this.consultationId = consultationId;
+        this.medecinId = medecinId;
+        this.patientId = patientId;
     }
+
+    // Getters and Setters
+    public int getConsultationId() { return consultationId; }
+    public void setConsultationId(int consultationId) { this.consultationId = consultationId; }
+
+    public int getMedecinId() { return medecinId; }
+    public void setMedecinId(int medecinId) { this.medecinId = medecinId; }
+
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
+
+    public String getMedicamentsPrescrits() { return medicamentsPrescrits; }
+    public void setMedicamentsPrescrits(String medicamentsPrescrits) { this.medicamentsPrescrits = medicamentsPrescrits; }
+
+    public String getPosologie() { return posologie; }
+    public void setPosologie(String posologie) { this.posologie = posologie; }
+
+    public String getDuree() { return duree; }
+    public void setDuree(String duree) { this.duree = duree; }
+
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
 
     @Override
     public String toString() {
         return "Ordonnance{" +
                 "id=" + id +
-                ", dateOrdonnance=" + dateOrdonnance +
-                ", nbPrescriptions=" + prescriptions.size() +
+                ", consultationId=" + consultationId +
+                ", medicaments='" + medicamentsPrescrits + '\'' +
                 '}';
     }
 }

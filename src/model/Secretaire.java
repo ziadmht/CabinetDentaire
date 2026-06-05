@@ -1,23 +1,31 @@
 package model;
 
-public class Secretaire extends Staff {
+/**
+ * Classe Secretaire - Hérite d'Utilisateur avec données spécifiques à la secrétaire
+ */
+public class Secretaire extends Utilisateur {
+    private String departement;
+    private String telephone;
+    private String horairesWork;
 
-    private String numCNSS;
-    private double commission;
-
-    public Secretaire() {}
-
-    public Secretaire(String nom, String email, String password, String matricule, String telephone, String numCNSS, double commission) {
-        super(nom, email, password, matricule, telephone);
-        this.numCNSS = numCNSS;
-        this.commission = commission;
+    public Secretaire() {
+        super();
     }
 
-    public String getNumCNSS() { return numCNSS; }
-    public void setNumCNSS(String numCNSS) { this.numCNSS = numCNSS; }
+    public Secretaire(String nom, String email, String password, String departement) {
+        super(nom, email, password);
+        this.departement = departement;
+    }
 
-    public double getCommission() { return commission; }
-    public void setCommission(double commission) { this.commission = commission; }
+    // Getters and Setters
+    public String getDepartement() { return departement; }
+    public void setDepartement(String departement) { this.departement = departement; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getHorairesWork() { return horairesWork; }
+    public void setHorairesWork(String horairesWork) { this.horairesWork = horairesWork; }
 
     @Override
     public String toString() {
@@ -25,8 +33,7 @@ public class Secretaire extends Staff {
                 "id=" + id +
                 ", nom='" + nom + '\'' +
                 ", email='" + email + '\'' +
-                ", numCNSS='" + numCNSS + '\'' +
-                ", commission=" + commission +
+                ", departement='" + departement + '\'' +
                 '}';
     }
 }

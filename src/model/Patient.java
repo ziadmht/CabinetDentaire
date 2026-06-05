@@ -8,6 +8,7 @@ public class Patient extends BaseEntity{
     private String telephone;
     private String email;
     private String mutuelle;
+    private String numeroDossier;
     private DossierMedical dossierMedical;  // lien 1-1
 
     public Patient() {}
@@ -38,6 +39,9 @@ public class Patient extends BaseEntity{
 
     public String getMutuelle() { return mutuelle; }
     public void setMutuelle(String mutuelle) { this.mutuelle = mutuelle; }
+
+    public String getNumeroDossier() { return numeroDossier; }
+    public void setNumeroDossier(String numeroDossier) { this.numeroDossier = numeroDossier; }
 
     public DossierMedical getDossierMedical() { return dossierMedical; }
     public void setDossierMedical(DossierMedical dossierMedical) { this.dossierMedical = dossierMedical; }

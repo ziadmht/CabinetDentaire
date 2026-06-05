@@ -1,77 +1,65 @@
 package model;
-import java.util.ArrayList;
-import java.util.List;
-public class DossierMedical extends BaseEntity{
 
-    private Patient patient;  // lien 1-1 avec Patient
-   // private List<Consultation> consultations;
-   // private List<Ordonnance> ordonnances;
-   // private List<Certificat> certificats;
-    //private List<Antecedent> antecedents;
+import java.time.LocalDateTime;
+
+/**
+ * Classe DossierMedical - Dossier médical d'un patient
+ */
+public class DossierMedical extends BaseEntity {
+    private int patientId;
+    private String groupeSanguin;
+    private String allergies;
+    private String maladiesChroniques;
+    private String medicamentsActuels;
+    private LocalDateTime dateCreationDossier;
+    private LocalDateTime dateNettoyageLast;
+    private double poidsDernier;
+    private double tailleDernier;
 
     public DossierMedical() {
-      //  this.consultations = new ArrayList<>();
-      //  this.ordonnances = new ArrayList<>();
-       // this.certificats = new ArrayList<>();
-       // this.antecedents = new ArrayList<>();
+        super();
+        this.dateCreationDossier = LocalDateTime.now();
     }
 
-    public DossierMedical(Patient patient) {
-        this.patient = patient;
-       // this.consultations = new ArrayList<>();
-       // this.ordonnances = new ArrayList<>();
-       // this.certificats = new ArrayList<>();
-       //j2  this.antecedents = new ArrayList<>();
+    public DossierMedical(int patientId) {
+        this();
+        this.patientId = patientId;
     }
 
-    // Getters/Setters
-    public Patient getPatient() { return patient; }
-    public void setPatient(Patient patient) { this.patient = patient; }
+    // Getters and Setters
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
 
-    public List<Consultation> getConsultations() { return consultations; }
-    public void setConsultations(List<Consultation> consultations) {
-        this.consultations = (consultations != null) ? new ArrayList<>(consultations) : new ArrayList<>();
-    }
+    public String getGroupeSanguin() { return groupeSanguin; }
+    public void setGroupeSanguin(String groupeSanguin) { this.groupeSanguin = groupeSanguin; }
 
-    public List<Ordonnance> getOrdonnances() { return ordonnances; }
-    public void setOrdonnances(List<Ordonnance> ordonnances) {
-        this.ordonnances = (ordonnances != null) ? new ArrayList<>(ordonnances) : new ArrayList<>();
-    }
+    public String getAllergies() { return allergies; }
+    public void setAllergies(String allergies) { this.allergies = allergies; }
 
-    public List<Certificat> getCertificats() { return certificats; }
-    public void setCertificats(List<Certificat> certificats) {
-        this.certificats = (certificats != null) ? new ArrayList<>(certificats) : new ArrayList<>();
-    }
+    public String getMaladiesChroniques() { return maladiesChroniques; }
+    public void setMaladiesChroniques(String maladiesChroniques) { this.maladiesChroniques = maladiesChroniques; }
 
-    public List<Antecedent> getAntecedents() { return antecedents; }
-    public void setAntecedents(List<Antecedent> antecedents) {
-        this.antecedents = (antecedents != null) ? new ArrayList<>(antecedents) : new ArrayList<>();
-    }
+    public String getMedicamentsActuels() { return medicamentsActuels; }
+    public void setMedicamentsActuels(String medicamentsActuels) { this.medicamentsActuels = medicamentsActuels; }
 
-    // Méthodes utilitaires
-    public void addConsultation(Consultation consultation) {
-        this.consultations.add(consultation);
-    }
+    public LocalDateTime getDateCreationDossier() { return dateCreationDossier; }
+    public void setDateCreationDossier(LocalDateTime dateCreationDossier) { this.dateCreationDossier = dateCreationDossier; }
 
-    public void addOrdonnance(Ordonnance ordonnance) {
-        this.ordonnances.add(ordonnance);
-    }
+    public LocalDateTime getDateNettoyageLast() { return dateNettoyageLast; }
+    public void setDateNettoyageLast(LocalDateTime dateNettoyageLast) { this.dateNettoyageLast = dateNettoyageLast; }
 
-    public void addCertificat(Certificat certificat) {
-        this.certificats.add(certificat);
-    }
+    public double getPoidsDernier() { return poidsDernier; }
+    public void setPoidsDernier(double poidsDernier) { this.poidsDernier = poidsDernier; }
 
-    public void addAntecedent(Antecedent antecedent) {
-        this.antecedents.add(antecedent);
-    }
+    public double getTailleDernier() { return tailleDernier; }
+    public void setTailleDernier(double tailleDernier) { this.tailleDernier = tailleDernier; }
 
     @Override
     public String toString() {
         return "DossierMedical{" +
                 "id=" + id +
-                ", patient=" + (patient != null ? patient.getNom() + " " + patient.getPrenom() : "null") +
-                ", nbConsultations=" + consultations.size() +
-                ", nbOrdonnances=" + ordonnances.size() +
+                ", patientId=" + patientId +
+                ", groupeSanguin='" + groupeSanguin + '\'' +
                 '}';
     }
 }

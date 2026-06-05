@@ -1,65 +1,58 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
-
+/**
+ * Classe SituationFinanciere - Etat financier du cabinet
+ */
 public class SituationFinanciere extends BaseEntity {
-
-    private Patient patient;
-    private double totalDu;
-    private double totalPaye;
-    private List<Facture> factures;
+    private double totalRevenues;
+    private double totalCharges;
+    private double benefice;
+    private double dettesClients;
+    private int nombreFacturesPayees;
+    private int nombreFacturesEnAttente;
+    private double tauxRendement;
 
     public SituationFinanciere() {
-        this.factures = new ArrayList<>();
+        super();
     }
 
-    public SituationFinanciere(Patient patient) {
-        this.patient = patient;
-        this.totalDu = 0;
-        this.totalPaye = 0;
-        this.factures = new ArrayList<>();
+    public double getTotalRevenues() { return totalRevenues; }
+    public void setTotalRevenues(double totalRevenues) { 
+        this.totalRevenues = totalRevenues;
+        calculateBenefit();
     }
 
-    public Patient getPatient() { return patient; }
-    public void setPatient(Patient patient) { this.patient = patient; }
-
-    public double getTotalDu() { return totalDu; }
-    public double getTotalPaye() { return totalPaye; }
-
-    public List<Facture> getFactures() { return factures; }
-    public void setFactures(List<Facture> factures) {
-        this.factures = (factures != null) ? new ArrayList<>(factures) : new ArrayList<>();
-        recalculerTotaux();
+    public double getTotalCharges() { return totalCharges; }
+    public void setTotalCharges(double totalCharges) { 
+        this.totalCharges = totalCharges;
+        calculateBenefit();
     }
 
-    public void addFacture(Facture facture) {
-        this.factures.add(facture);
-        this.totalDu += facture.getMontantTotal();
-        this.totalPaye += facture.getMontantPaye();
-    }
+    public double getBenefit() { return benefice; }
+    public void setBenefit(double benefice) { this.benefice = benefice; }
 
-    public double getResteAPayer() {
-        return totalDu - totalPaye;
-    }
+    public double getDettesClients() { return dettesClients; }
+    public void setDettesClients(double dettesClients) { this.dettesClients = dettesClients; }
 
-   private void recalculerTotaux() {
-        this.totalDu = 0;
-        this.totalPaye = 0;
-        for(Facture f: factures){
-            this.totalDu+=f.getMontantTotal();
-            this.totalPaye += f.getMontantPaye();
-        }
-   }
+    public int getNombreFacturesPayees() { return nombreFacturesPayees; }
+    public void setNombreFacturesPayees(int nombreFacturesPayees) { this.nombreFacturesPayees = nombreFacturesPayees; }
+
+    public int getNombreFacturesEnAttente() { return nombreFacturesEnAttente; }
+    public void setNombreFacturesEnAttente(int nombreFacturesEnAttente) { this.nombreFacturesEnAttente = nombreFacturesEnAttente; }
+
+    public double getTauxRendement() { return tauxRendement; }
+    public void setTauxRendement(double tauxRendement) { this.tauxRendement = tauxRendement; }
+
+    private void calculateBenefit() {
+        this.benefice = this.totalRevenues - this.totalCharges;
+    }
 
     @Override
     public String toString() {
         return "SituationFinanciere{" +
-                "id=" + id +
-                ", patient=" + (patient != null ? patient.getNom() : "null") +
-                ", totalDu=" + totalDu +
-                ", totalPaye=" + totalPaye +
-                ", resteAPayer=" + getResteAPayer() +
+                "totalRevenues=" + totalRevenues +
+                ", totalCharges=" + totalCharges +
+                ", benefice=" + benefice +
                 '}';
     }
 }

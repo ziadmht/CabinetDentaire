@@ -1,59 +1,47 @@
 package model;
-import java.util.ArrayList;
+
 import java.util.List;
-public class Role extends BaseEntity{
-    //Attributs
 
-    private String libelle;           // "ADMIN", "MEDECIN", "SECRETAIRE"
-    private List<String> privileges;  // Liste des permissions
+/**
+ * Classe Role - Représente un rôle avec ses privilèges
+ */
+public class Role extends BaseEntity {
+    private String nom;
+    private String description;
+    private List<String> privileges;
 
-    // Constructeur par défaut
     public Role() {
-        this.privileges = new ArrayList<>();
+        super();
     }
 
-    // Constructeur avec paramètres
-    public Role(String libelle, List<String> privileges) {
-        this.libelle = libelle;
-        this.privileges = (privileges != null) ? new ArrayList<>(privileges) : new ArrayList<>();
-    }
-    // Getters et Setters
-    public String getLibelle() {
-        return libelle;
-    }
-
-    public void setLibelle(String libelle) {
-        this.libelle = libelle;
-    }
-
-    public List<String> getPrivileges() {
-        return privileges;
-    }
-
-    public void setPrivileges(List<String> privileges) {
+    public Role(String nom, List<String> privileges) {
+        this();
+        this.nom = nom;
         this.privileges = privileges;
     }
 
-    // Ajouter un privilège
+    // Getters and Setters
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public List<String> getPrivileges() { return privileges; }
+    public void setPrivileges(List<String> privileges) { this.privileges = privileges; }
+
     public void addPrivilege(String privilege) {
-        if (this.privileges == null) {
-            this.privileges = new ArrayList<>();
+        if (!this.privileges.contains(privilege)) {
+            this.privileges.add(privilege);
         }
-        this.privileges.add(privilege);
     }
 
-    // Vérifier si le rôle a un privilège spécifique
-    public boolean hasPrivilege(String privilege) {
-        return privileges != null && privileges.contains(privilege);
-    }
     @Override
     public String toString() {
         return "Role{" +
                 "id=" + id +
-                ", libelle='" + libelle + '\'' +
+                ", nom='" + nom + '\'' +
                 ", privileges=" + privileges +
-                ", dateCreation=" + dateCreation +
-                ", creePar='" + creePar + '\'' +
                 '}';
     }
 }

@@ -1,43 +1,30 @@
 package model;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
 
+/**
+ * Classe CabinetMedical - Représente le cabinet dentaire lui-même
+ */
 public class CabinetMedical extends BaseEntity {
-
     private String nom;
     private String adresse;
     private String telephone;
     private String email;
-    private String siret;
-
-    private List<Staff> staffs;
-    private List<Patient> patients;
-    private List<Revenues> revenues;
-    private List<Charges> charges;
-    private List<Statistiques> statistiques;
+    private String nombreMedecins;
+    private String nombreSecretaires;
+    private String horairesOuverture;
+    private String horairesJeudi;
+    private String horairesVendredi;
+    private String horairesJoursFeries;
+    private LocalDateTime dateCreation;
+    private String numeroLicense;
+    private double tauxRendement;
 
     public CabinetMedical() {
-        this.staffs = new ArrayList<>();
-        this.patients = new ArrayList<>();
-        this.revenues = new ArrayList<>();
-        this.charges = new ArrayList<>();
-        this.statistiques = new ArrayList<>();
+        super();
+        this.dateCreation = LocalDateTime.now();
     }
 
-    public CabinetMedical(String nom, String adresse, String telephone, String email) {
-        this.nom = nom;
-        this.adresse = adresse;
-        this.telephone = telephone;
-        this.email = email;
-        this.staffs = new ArrayList<>();
-        this.patients = new ArrayList<>();
-        this.revenues = new ArrayList<>();
-        this.charges = new ArrayList<>();
-        this.statistiques = new ArrayList<>();
-    }
-
-    // Getters/Setters
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
 
@@ -50,40 +37,32 @@ public class CabinetMedical extends BaseEntity {
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
-    public String getSiret() { return siret; }
-    public void setSiret(String siret) { this.siret = siret; }
+    public String getNombreMedecins() { return nombreMedecins; }
+    public void setNombreMedecins(String nombreMedecins) { this.nombreMedecins = nombreMedecins; }
 
-    public List<Staff> getStaffs() { return staffs; }
-    public void setStaffs(List<Staff> staffs) {
-        this.staffs = (staffs != null) ? new ArrayList<>(staffs) : new ArrayList<>();
-    }
+    public String getNombreSecretaires() { return nombreSecretaires; }
+    public void setNombreSecretaires(String nombreSecretaires) { this.nombreSecretaires = nombreSecretaires; }
 
-    public List<Patient> getPatients() { return patients; }
-    public void setPatients(List<Patient> patients) {
-        this.patients = (patients != null) ? new ArrayList<>(patients) : new ArrayList<>();
-    }
+    public String getHorairesOuverture() { return horairesOuverture; }
+    public void setHorairesOuverture(String horairesOuverture) { this.horairesOuverture = horairesOuverture; }
 
-    public List<Revenues> getRevenues() { return revenues; }
-    public void setRevenues(List<Revenues> revenues) {
-        this.revenues = (revenues != null) ? new ArrayList<>(revenues) : new ArrayList<>();
-    }
+    public String getHorairesJeudi() { return horairesJeudi; }
+    public void setHorairesJeudi(String horairesJeudi) { this.horairesJeudi = horairesJeudi; }
 
-    public List<Charges> getCharges() { return charges; }
-    public void setCharges(List<Charges> charges) {
-        this.charges = (charges != null) ? new ArrayList<>(charges) : new ArrayList<>();
-    }
+    public String getHorairesVendredi() { return horairesVendredi; }
+    public void setHorairesVendredi(String horairesVendredi) { this.horairesVendredi = horairesVendredi; }
 
-    public List<Statistiques> getStatistiques() { return statistiques; }
-   public void setStatistiques(List<Statistiques> statistiques) {
-        this.statistiques=(statistiques !=null)? new ArrayList<>(statistiques) : new ArrayList<>();
-   }
+    public String getHorairesJoursFeries() { return horairesJoursFeries; }
+    public void setHorairesJoursFeries(String horairesJoursFeries) { this.horairesJoursFeries = horairesJoursFeries; }
 
-    // Méthodes utilitaires
-    public void addStaff(Staff staff) { this.staffs.add(staff); }
-    public void addPatient(Patient patient) { this.patients.add(patient); }
-    public void addRevenues(Revenues revenue) { this.revenues.add(revenue); }
-    public void addCharges(Charges charge) { this.charges.add(charge); }
-    public void addStatistiques(Statistiques stat) { this.statistiques.add(stat); }
+    public LocalDateTime getDateCreation() { return dateCreation; }
+    public void setDateCreation(LocalDateTime dateCreation) { this.dateCreation = dateCreation; }
+
+    public String getNumeroLicense() { return numeroLicense; }
+    public void setNumeroLicense(String numeroLicense) { this.numeroLicense = numeroLicense; }
+
+    public double getTauxRendement() { return tauxRendement; }
+    public void setTauxRendement(double tauxRendement) { this.tauxRendement = tauxRendement; }
 
     @Override
     public String toString() {
@@ -91,9 +70,6 @@ public class CabinetMedical extends BaseEntity {
                 "id=" + id +
                 ", nom='" + nom + '\'' +
                 ", adresse='" + adresse + '\'' +
-                ", telephone='" + telephone + '\'' +
-                ", nbStaff=" + staffs.size() +
-                ", nbPatients=" + patients.size() +
                 '}';
     }
 }
