@@ -1,54 +1,67 @@
 package model;
 
-import java.time.YearMonth;
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDate;
 
+/**
+ * Classe Revenues - Représente les revenus du cabinet
+ */
 public class Revenues extends BaseEntity {
-
-    private YearMonth periode;
-    private double montantTotal;
-    private List<Facture> factures;
+    private LocalDate date;
+    private double consultations;
+    private double actesDentaires;
+    private double ventes;
+    private double mutuellesRemboursement;
+    private double totalRevenues;
 
     public Revenues() {
-        this.factures = new ArrayList<>();
+        super();
+        this.date = LocalDate.now();
     }
 
-    public Revenues(YearMonth periode) {
-        this.periode = periode;
-        this.montantTotal = 0;
-        this.factures = new ArrayList<>();
+    public Revenues(LocalDate date) {
+        this();
+        this.date = date;
     }
 
-    public YearMonth getPeriode() { return periode; }
-    public void setPeriode(YearMonth periode) { this.periode = periode; }
+    public LocalDate getDate() { return date; }
+    public void setDate(LocalDate date) { this.date = date; }
 
-    public double getMontantTotal() { return montantTotal; }
-
-    public List<Facture> getFactures() { return factures; }
-    public void setFactures(List<Facture> factures) {
-        this.factures = (factures != null) ? new ArrayList<>(factures) : new ArrayList<>();
-        recalculerTotal();
+    public double getConsultations() { return consultations; }
+    public void setConsultations(double consultations) { 
+        this.consultations = consultations;
+        calculateTotal();
     }
 
-    public void addFacture(Facture facture) {
-        this.factures.add(facture);
-        this.montantTotal += facture.getMontantTotal();
+    public double getActesDentaires() { return actesDentaires; }
+    public void setActesDentaires(double actesDentaires) { 
+        this.actesDentaires = actesDentaires;
+        calculateTotal();
     }
 
-    private void recalculerTotal() {
-        this.montantTotal = 0;
-        for (Facture f : factures) {
-            this.montantTotal += f.getMontantTotal();
-        }
+    public double getVentes() { return ventes; }
+    public void setVentes(double ventes) { 
+        this.ventes = ventes;
+        calculateTotal();
+    }
+
+    public double getMutuellesRemboursement() { return mutuellesRemboursement; }
+    public void setMutuellesRemboursement(double mutuellesRemboursement) { 
+        this.mutuellesRemboursement = mutuellesRemboursement;
+        calculateTotal();
+    }
+
+    public double getTotalRevenues() { return totalRevenues; }
+    public void setTotalRevenues(double totalRevenues) { this.totalRevenues = totalRevenues; }
+
+    private void calculateTotal() {
+        this.totalRevenues = this.consultations + this.actesDentaires + this.ventes + this.mutuellesRemboursement;
     }
 
     @Override
     public String toString() {
         return "Revenues{" +
-                "id=" + id +
-                ", periode=" + periode +
-                ", montantTotal=" + montantTotal +
+                "date=" + date +
+                ", totalRevenues=" + totalRevenues +
                 '}';
     }
 }

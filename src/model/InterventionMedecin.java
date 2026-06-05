@@ -1,43 +1,63 @@
 package model;
 
+import java.time.LocalDateTime;
+
+/**
+ * Classe InterventionMedecin - Représente une intervention médicale effectuée
+ */
 public class InterventionMedecin extends BaseEntity {
+    private int medecinId;
+    private int patientId;
+    private int acteId;
+    private LocalDateTime dateIntervention;
+    private String duree;
+    private String description;
+    private boolean complication;
+    private String descriptionComplication;
 
-    private Consultation consultation;
-    private Acte acte;
-    private String notes;
-    private int quantite;
-
-    public InterventionMedecin() {}
-
-    public InterventionMedecin(Consultation consultation, Acte acte, int quantite) {
-        this.consultation = consultation;
-        this.acte = acte;
-        this.quantite = quantite;
+    public InterventionMedecin() {
+        super();
+        this.dateIntervention = LocalDateTime.now();
+        this.complication = false;
     }
 
-    public Consultation getConsultation() { return consultation; }
-    public void setConsultation(Consultation consultation) { this.consultation = consultation; }
-
-    public Acte getActe() { return acte; }
-    public void setActe(Acte acte) { this.acte = acte; }
-
-    public String getNotes() { return notes; }
-    public void setNotes(String notes) { this.notes = notes; }
-
-    public int getQuantite() { return quantite; }
-    public void setQuantite(int quantite) { this.quantite = quantite; }
-
-    public double getTotal() {
-        return acte != null ? acte.getTarif() * quantite : 0;
+    public InterventionMedecin(int medecinId, int patientId, int acteId) {
+        this();
+        this.medecinId = medecinId;
+        this.patientId = patientId;
+        this.acteId = acteId;
     }
+
+    public int getMedecinId() { return medecinId; }
+    public void setMedecinId(int medecinId) { this.medecinId = medecinId; }
+
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
+
+    public int getActeId() { return acteId; }
+    public void setActeId(int acteId) { this.acteId = acteId; }
+
+    public LocalDateTime getDateIntervention() { return dateIntervention; }
+    public void setDateIntervention(LocalDateTime dateIntervention) { this.dateIntervention = dateIntervention; }
+
+    public String getDuree() { return duree; }
+    public void setDuree(String duree) { this.duree = duree; }
+
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
+
+    public boolean isComplication() { return complication; }
+    public void setComplication(boolean complication) { this.complication = complication; }
+
+    public String getDescriptionComplication() { return descriptionComplication; }
+    public void setDescriptionComplication(String descriptionComplication) { this.descriptionComplication = descriptionComplication; }
 
     @Override
     public String toString() {
         return "InterventionMedecin{" +
                 "id=" + id +
-                ", acte=" + (acte != null ? acte.getNom() : "null") +
-                ", quantite=" + quantite +
-                ", total=" + getTotal() +
+                ", medecinId=" + medecinId +
+                ", patientId=" + patientId +
                 '}';
     }
 }

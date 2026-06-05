@@ -1,60 +1,44 @@
 package model;
 
-public abstract class Staff extends Utilisateur {
+/**
+ * Classe Staff - Classe de base pour le personnel du cabinet
+ */
+public class Staff extends Utilisateur {
+    private String numeroEmploye;
+    private String dateEmbauche;
+    private String departement;
+    private double salaire;
+    private String qualification;
 
-    // Attributs spécifiques au personnel
-    protected String matricule;   // Numéro d'employé
-    protected String telephone;   // Téléphone professionnel
-    protected String adresse;     // Adresse professionnelle
-
-    // Constructeur par défaut
     public Staff() {
         super();
     }
 
-    // Constructeur avec paramètres
-    public Staff(String nom, String email, String password, String matricule, String telephone) {
+    public Staff(String nom, String email, String password) {
         super(nom, email, password);
-        this.matricule = matricule;
-        this.telephone = telephone;
     }
 
-    // Getters et Setters
-    public String getMatricule() {
-        return matricule;
-    }
+    public String getNumeroEmploye() { return numeroEmploye; }
+    public void setNumeroEmploye(String numeroEmploye) { this.numeroEmploye = numeroEmploye; }
 
-    public void setMatricule(String matricule) {
-        this.matricule = matricule;
-    }
+    public String getDateEmbauche() { return dateEmbauche; }
+    public void setDateEmbauche(String dateEmbauche) { this.dateEmbauche = dateEmbauche; }
 
-    public String getTelephone() {
-        return telephone;
-    }
+    public String getDepartement() { return departement; }
+    public void setDepartement(String departement) { this.departement = departement; }
 
-    public void setTelephone(String telephone) {
-        this.telephone = telephone;
-    }
+    public double getSalaire() { return salaire; }
+    public void setSalaire(double salaire) { this.salaire = salaire; }
 
-    public String getAdresse() {
-        return adresse;
-    }
-
-    public void setAdresse(String adresse) {
-        this.adresse = adresse;
-    }
+    public String getQualification() { return qualification; }
+    public void setQualification(String qualification) { this.qualification = qualification; }
 
     @Override
     public String toString() {
         return "Staff{" +
                 "id=" + id +
                 ", nom='" + nom + '\'' +
-                ", email='" + email + '\'' +
-                ", matricule='" + matricule + '\'' +
-                ", telephone='" + telephone + '\'' +
-                ", roles=" + (roles != null ? roles.stream().map(Role::getLibelle).toList() : "[]") +
-                ", dateCreation=" + dateCreation +
-                ", creePar='" + creePar + '\'' +
+                ", departement='" + departement + '\'' +
                 '}';
     }
 }

@@ -1,42 +1,59 @@
 package model;
-import java.time.LocalDateTime;
-public class Notification extends BaseEntity{
-    private String message;
-    private LocalDateTime dateEnvoi;
-    private String type;
-    private boolean lu;
-    private Utilisateur destinataire;
-    public Notification() {}
 
-    public Notification(String message, String type, Utilisateur destinataire) {
-        this.message = message;
-        this.dateEnvoi = LocalDateTime.now();
-        this.type = type;
-        this.lu = false;
-        this.destinataire = destinataire;
+import java.time.LocalDateTime;
+
+/**
+ * Classe Notification - Représente une notification système
+ */
+public class Notification extends BaseEntity {
+    private int utilisateurId;
+    private String titre;
+    private String message;
+    private String type; // RDV, FACTURE, CONSULTATION, etc.
+    private LocalDateTime dateNotification;
+    private boolean lue;
+    private String source;
+
+    public Notification() {
+        super();
+        this.dateNotification = LocalDateTime.now();
+        this.lue = false;
     }
+
+    public Notification(int utilisateurId, String titre, String message) {
+        this();
+        this.utilisateurId = utilisateurId;
+        this.titre = titre;
+        this.message = message;
+    }
+
+    public int getUtilisateurId() { return utilisateurId; }
+    public void setUtilisateurId(int utilisateurId) { this.utilisateurId = utilisateurId; }
+
+    public String getTitre() { return titre; }
+    public void setTitre(String titre) { this.titre = titre; }
+
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }
-
-    public LocalDateTime getDateEnvoi() { return dateEnvoi; }
-    public void setDateEnvoi(LocalDateTime dateEnvoi) { this.dateEnvoi = dateEnvoi; }
 
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
 
-    public boolean isLu() { return lu; }
-    public void setLu(boolean lu) { this.lu = lu; }
+    public LocalDateTime getDateNotification() { return dateNotification; }
+    public void setDateNotification(LocalDateTime dateNotification) { this.dateNotification = dateNotification; }
 
-    public Utilisateur getDestinataire() { return destinataire; }
-    public void setDestinataire(Utilisateur destinataire) { this.destinataire = destinataire; }
+    public boolean isLue() { return lue; }
+    public void setLue(boolean lue) { this.lue = lue; }
+
+    public String getSource() { return source; }
+    public void setSource(String source) { this.source = source; }
 
     @Override
     public String toString() {
         return "Notification{" +
                 "id=" + id +
-                ", message='" + message + '\'' +
-                ", dateEnvoi=" + dateEnvoi +
-                ", lu=" + lu +
+                ", titre='" + titre + '\'' +
+                ", lue=" + lue +
                 '}';
     }
 }

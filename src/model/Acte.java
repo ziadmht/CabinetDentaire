@@ -1,43 +1,58 @@
 package model;
 
+import java.time.LocalDate;
+
+/**
+ * Classe Acte - Représente un acte dentaire effectué
+ */
 public class Acte extends BaseEntity {
-
-    private String nom;
+    private int consultationId;
+    private String codeActe;
     private String description;
+    private String typeActe; // DETARTRAGE, PLOMBAGE, EXTRACTION, etc.
     private double tarif;
-    private String codeCCAM;    // Code médical français
-    private int dureeEstimee;   // en minutes
+    private LocalDate dateActe;
+    private String statut;
 
-    public Acte() {}
-
-    public Acte(String nom, double tarif, String codeCCAM) {
-        this.nom = nom;
-        this.tarif = tarif;
-        this.codeCCAM = codeCCAM;
+    public Acte() {
+        super();
     }
 
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
+    public Acte(int consultationId, String codeActe, String description) {
+        this();
+        this.consultationId = consultationId;
+        this.codeActe = codeActe;
+        this.description = description;
+        this.dateActe = LocalDate.now();
+    }
+
+    public int getConsultationId() { return consultationId; }
+    public void setConsultationId(int consultationId) { this.consultationId = consultationId; }
+
+    public String getCodeActe() { return codeActe; }
+    public void setCodeActe(String codeActe) { this.codeActe = codeActe; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
+    public String getTypeActe() { return typeActe; }
+    public void setTypeActe(String typeActe) { this.typeActe = typeActe; }
+
     public double getTarif() { return tarif; }
     public void setTarif(double tarif) { this.tarif = tarif; }
 
-    public String getCodeCCAM() { return codeCCAM; }
-    public void setCodeCCAM(String codeCCAM) { this.codeCCAM = codeCCAM; }
+    public LocalDate getDateActe() { return dateActe; }
+    public void setDateActe(LocalDate dateActe) { this.dateActe = dateActe; }
 
-    public int getDureeEstimee() { return dureeEstimee; }
-    public void setDureeEstimee(int dureeEstimee) { this.dureeEstimee = dureeEstimee; }
+    public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
 
     @Override
     public String toString() {
         return "Acte{" +
                 "id=" + id +
-                ", nom='" + nom + '\'' +
+                ", codeActe='" + codeActe + '\'' +
                 ", tarif=" + tarif +
-                ", codeCCAM='" + codeCCAM + '\'' +
                 '}';
     }
 }

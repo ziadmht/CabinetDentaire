@@ -2,45 +2,81 @@ package model;
 
 import java.time.LocalDate;
 
+/**
+ * Classe Charges - Représente les charges du cabinet
+ */
 public class Charges extends BaseEntity {
+    private LocalDate date;
+    private double salaires;
+    private double loyer;
+    private double fournitures;
+    private double equipement;
+    private double utilitaires;
+    private double autresCharges;
+    private double totalCharges;
 
-    private String libelle;
-    private double montant;
-    private LocalDate dateCharge;
-    private String categorie;   // LOYER, SALAIRE, FOURNITURE, etc.
-    private String description;
-
-    public Charges() {}
-
-    public Charges(String libelle, double montant, LocalDate dateCharge, String categorie) {
-        this.libelle = libelle;
-        this.montant = montant;
-        this.dateCharge = dateCharge;
-        this.categorie = categorie;
+    public Charges() {
+        super();
+        this.date = LocalDate.now();
     }
 
-    public String getLibelle() { return libelle; }
-    public void setLibelle(String libelle) { this.libelle = libelle; }
+    public Charges(LocalDate date) {
+        this();
+        this.date = date;
+    }
 
-    public double getMontant() { return montant; }
-    public void setMontant(double montant) { this.montant = montant; }
+    public LocalDate getDate() { return date; }
+    public void setDate(LocalDate date) { this.date = date; }
 
-    public LocalDate getDateCharge() { return dateCharge; }
-    public void setDateCharge(LocalDate dateCharge) { this.dateCharge = dateCharge; }
+    public double getSalaires() { return salaires; }
+    public void setSalaires(double salaires) { 
+        this.salaires = salaires;
+        calculateTotal();
+    }
 
-    public String getCategorie() { return categorie; }
-    public void setCategorie(String categorie) { this.categorie = categorie; }
+    public double getLoyer() { return loyer; }
+    public void setLoyer(double loyer) { 
+        this.loyer = loyer;
+        calculateTotal();
+    }
 
-    public String getDescription() { return description; }
-    public void setDescription(String description) { this.description = description; }
+    public double getFournitures() { return fournitures; }
+    public void setFournitures(double fournitures) { 
+        this.fournitures = fournitures;
+        calculateTotal();
+    }
+
+    public double getEquipement() { return equipement; }
+    public void setEquipement(double equipement) { 
+        this.equipement = equipement;
+        calculateTotal();
+    }
+
+    public double getUtilitaires() { return utilitaires; }
+    public void setUtilitaires(double utilitaires) { 
+        this.utilitaires = utilitaires;
+        calculateTotal();
+    }
+
+    public double getAutresCharges() { return autresCharges; }
+    public void setAutresCharges(double autresCharges) { 
+        this.autresCharges = autresCharges;
+        calculateTotal();
+    }
+
+    public double getTotalCharges() { return totalCharges; }
+    public void setTotalCharges(double totalCharges) { this.totalCharges = totalCharges; }
+
+    private void calculateTotal() {
+        this.totalCharges = this.salaires + this.loyer + this.fournitures + 
+                           this.equipement + this.utilitaires + this.autresCharges;
+    }
 
     @Override
     public String toString() {
         return "Charges{" +
-                "id=" + id +
-                ", libelle='" + libelle + '\'' +
-                ", montant=" + montant +
-                ", categorie='" + categorie + '\'' +
+                "date=" + date +
+                ", totalCharges=" + totalCharges +
                 '}';
     }
 }
