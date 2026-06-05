@@ -25,6 +25,12 @@ java -cp bin Main
 
 #### 3. Se Connecter
 
+**Compte de Test Final (SUPER ADMIN)**
+```
+Email : test@cabinet.com
+MDP   : test123
+```
+
 **Compte Admin**
 ```
 Email : admin@cabinet.com
