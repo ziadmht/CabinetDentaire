@@ -1,44 +1,55 @@
 package model;
 
+/**
+ * Classe Medicament - Représente un médicament disponible
+ */
 public class Medicament extends BaseEntity {
-
     private String nom;
-    private String dosage;      // ex: "500mg"
-    private String type;        // ANTIBIOTIQUE, ANALGESIQUE, etc.
-    private String forme;       // COMPRIME, SIROP, INJECTION
-    private double prixUnitaire;
+    private String description;
+    private String composition;
+    private String dosageStandard;
+    private double prix;
+    private int quantiteStock;
+    private String dateExpiration;
 
-    public Medicament() {}
+    public Medicament() {
+        super();
+    }
 
-    public Medicament(String nom, String dosage, String type, double prixUnitaire) {
+    public Medicament(String nom, String dosageStandard, double prix) {
+        this();
         this.nom = nom;
-        this.dosage = dosage;
-        this.type = type;
-        this.prixUnitaire = prixUnitaire;
+        this.dosageStandard = dosageStandard;
+        this.prix = prix;
     }
 
     public String getNom() { return nom; }
     public void setNom(String nom) { this.nom = nom; }
 
-    public String getDosage() { return dosage; }
-    public void setDosage(String dosage) { this.dosage = dosage; }
+    public String getDescription() { return description; }
+    public void setDescription(String description) { this.description = description; }
 
-    public String getType() { return type; }
-    public void setType(String type) { this.type = type; }
+    public String getComposition() { return composition; }
+    public void setComposition(String composition) { this.composition = composition; }
 
-    public String getForme() { return forme; }
-    public void setForme(String forme) { this.forme = forme; }
+    public String getDosageStandard() { return dosageStandard; }
+    public void setDosageStandard(String dosageStandard) { this.dosageStandard = dosageStandard; }
 
-    public double getPrixUnitaire() { return prixUnitaire; }
-    public void setPrixUnitaire(double prixUnitaire) { this.prixUnitaire = prixUnitaire; }
+    public double getPrix() { return prix; }
+    public void setPrix(double prix) { this.prix = prix; }
+
+    public int getQuantiteStock() { return quantiteStock; }
+    public void setQuantiteStock(int quantiteStock) { this.quantiteStock = quantiteStock; }
+
+    public String getDateExpiration() { return dateExpiration; }
+    public void setDateExpiration(String dateExpiration) { this.dateExpiration = dateExpiration; }
 
     @Override
     public String toString() {
         return "Medicament{" +
                 "id=" + id +
                 ", nom='" + nom + '\'' +
-                ", dosage='" + dosage + '\'' +
-                ", prixUnitaire=" + prixUnitaire +
+                ", prix=" + prix +
                 '}';
     }
 }

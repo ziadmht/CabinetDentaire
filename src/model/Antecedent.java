@@ -1,47 +1,54 @@
 package model;
+
 import java.time.LocalDate;
+
+/**
+ * Classe Antecedent - Représente un antécédent médical du patient
+ */
 public class Antecedent extends BaseEntity {
-
-    private String nom;
-    private String categorie;      // ALLERGIE, MALADIE, CHIRURGIE, etc.
-    private String niveauRisque;   // FAIBLE, MOYEN, ELEVE
-    private LocalDate dateDiagnostic;
+    private int patientId;
+    private String type; // MALADIE, ALLERGIE, INTERVETNION, etc.
     private String description;
-    private Patient patient;
+    private LocalDate dateAntecedent;
+    private String traitement;
+    private String statut; // GUERI, ACTIF, EN_COURS
 
-    public Antecedent() {}
-
-    public Antecedent(String nom, String categorie, Patient patient) {
-        this.nom = nom;
-        this.categorie = categorie;
-        this.patient = patient;
+    public Antecedent() {
+        super();
     }
 
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
+    public Antecedent(int patientId, String type, String description) {
+        this();
+        this.patientId = patientId;
+        this.type = type;
+        this.description = description;
+        this.dateAntecedent = LocalDate.now();
+    }
 
-    public String getCategorie() { return categorie; }
-    public void setCategorie(String categorie) { this.categorie = categorie; }
+    public int getPatientId() { return patientId; }
+    public void setPatientId(int patientId) { this.patientId = patientId; }
 
-    public String getNiveauRisque() { return niveauRisque; }
-    public void setNiveauRisque(String niveauRisque) { this.niveauRisque = niveauRisque; }
-
-    public LocalDate getDateDiagnostic() { return dateDiagnostic; }
-    public void setDateDiagnostic(LocalDate dateDiagnostic) { this.dateDiagnostic = dateDiagnostic; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
 
     public String getDescription() { return description; }
     public void setDescription(String description) { this.description = description; }
 
-    public Patient getPatient() { return patient; }
-    public void setPatient(Patient patient) { this.patient = patient; }
+    public LocalDate getDateAntecedent() { return dateAntecedent; }
+    public void setDateAntecedent(LocalDate dateAntecedent) { this.dateAntecedent = dateAntecedent; }
+
+    public String getTraitement() { return traitement; }
+    public void setTraitement(String traitement) { this.traitement = traitement; }
+
+    public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
 
     @Override
     public String toString() {
         return "Antecedent{" +
                 "id=" + id +
-                ", nom='" + nom + '\'' +
-                ", categorie='" + categorie + '\'' +
-                ", niveauRisque='" + niveauRisque + '\'' +
+                ", type='" + type + '\'' +
+                ", description='" + description + '\'' +
                 '}';
     }
 }

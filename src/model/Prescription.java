@@ -1,72 +1,51 @@
 package model;
 
+/**
+ * Classe Prescription - Représente une prescription de médicament
+ */
 public class Prescription extends BaseEntity {
-
-    private int quantite;
-    private String frequence;   // ex: "2 fois par jour"
-    private String duree;       // ex: "7 jours"
-    private Ordonnance ordonnance;
-    private Medicament medicament;
+    private int ordonnanceId;
+    private int medicamentId;
+    private String dosage;
+    private String frequence;
+    private int dureeJours;
+    private String instructions;
 
     public Prescription() {
+        super();
     }
 
-    public Prescription(int quantite, String frequence, String duree, Ordonnance ordonnance, Medicament medicament) {
-        this.quantite = quantite;
-        this.frequence = frequence;
-        this.duree = duree;
-        this.ordonnance = ordonnance;
-        this.medicament = medicament;
+    public Prescription(int ordonnanceId, int medicamentId, String dosage) {
+        this();
+        this.ordonnanceId = ordonnanceId;
+        this.medicamentId = medicamentId;
+        this.dosage = dosage;
     }
 
-    public int getQuantite() {
-        return quantite;
-    }
+    public int getOrdonnanceId() { return ordonnanceId; }
+    public void setOrdonnanceId(int ordonnanceId) { this.ordonnanceId = ordonnanceId; }
 
-    public void setQuantite(int quantite) {
-        this.quantite = quantite;
-    }
+    public int getMedicamentId() { return medicamentId; }
+    public void setMedicamentId(int medicamentId) { this.medicamentId = medicamentId; }
 
-    public String getFrequence() {
-        return frequence;
-    }
+    public String getDosage() { return dosage; }
+    public void setDosage(String dosage) { this.dosage = dosage; }
 
-    public void setFrequence(String frequence) {
-        this.frequence = frequence;
-    }
+    public String getFrequence() { return frequence; }
+    public void setFrequence(String frequence) { this.frequence = frequence; }
 
-    public String getDuree() {
-        return duree;
-    }
+    public int getDureeJours() { return dureeJours; }
+    public void setDureeJours(int dureeJours) { this.dureeJours = dureeJours; }
 
-    public void setDuree(String duree) {
-        this.duree = duree;
-    }
-
-    public Ordonnance getOrdonnance() {
-        return ordonnance;
-    }
-
-    public void setOrdonnance(Ordonnance ordonnance) {
-        this.ordonnance = ordonnance;
-    }
-
-    public Medicament getMedicament() {
-        return medicament;
-    }
-
-    public void setMedicament(Medicament medicament) {
-        this.medicament = medicament;
-    }
+    public String getInstructions() { return instructions; }
+    public void setInstructions(String instructions) { this.instructions = instructions; }
 
     @Override
     public String toString() {
         return "Prescription{" +
                 "id=" + id +
-                ", quantite=" + quantite +
-                ", frequence='" + frequence + '\'' +
-                ", duree='" + duree + '\'' +
-                ", medicament=" + (medicament != null ? medicament.getNom() : "null") +
+                ", medicamentId=" + medicamentId +
+                ", dosage='" + dosage + '\'' +
                 '}';
     }
 }

@@ -1,81 +1,58 @@
 package model;
 
-import java.time.YearMonth;
+import java.time.LocalDate;
 
+/**
+ * Classe Statistiques - Collect les statistiques du cabinet
+ */
 public class Statistiques extends BaseEntity {
-
-    private YearMonth periode;
-    private CabinetMedical cabinet;
-
-    // Statistiques patients
-    private int nbPatientsTotal;
-    private int nbNouveauxPatients;
-
-    // Statistiques rendez-vous
-    private int nbRdvsTotal;
-    private int nbRdvsRealises;
-    private int nbRdvsAnnules;
-
-    // Statistiques financières
-    private double chiffreAffaires;
+    private LocalDate dateStatistique;
+    private int totalPatients;
+    private int totalRdv;
+    private int totalConsultations;
+    private double totalRevenues;
+    private double totalDettes;
     private double totalCharges;
-    private double benefice;
+    private int rdvValides;
+    private int rdvAnnules;
 
-    // Statistiques par médecin (simplifié)
-    private String topMedecinNom;
-    private int topMedecinNbConsultations;
-
-    public Statistiques() {}
-
-    public Statistiques(YearMonth periode, CabinetMedical cabinet) {
-        this.periode = periode;
-        this.cabinet = cabinet;
+    public Statistiques() {
+        super();
+        this.dateStatistique = LocalDate.now();
     }
 
-    // Getters/Setters
-    public YearMonth getPeriode() { return periode; }
-    public void setPeriode(YearMonth periode) { this.periode = periode; }
+    public LocalDate getDateStatistique() { return dateStatistique; }
+    public void setDateStatistique(LocalDate dateStatistique) { this.dateStatistique = dateStatistique; }
 
-    public CabinetMedical getCabinet() { return cabinet; }
-    public void setCabinet(CabinetMedical cabinet) { this.cabinet = cabinet; }
+    public int getTotalPatients() { return totalPatients; }
+    public void setTotalPatients(int totalPatients) { this.totalPatients = totalPatients; }
 
-    public int getNbPatientsTotal() { return nbPatientsTotal; }
-    public void setNbPatientsTotal(int nbPatientsTotal) { this.nbPatientsTotal = nbPatientsTotal; }
+    public int getTotalRdv() { return totalRdv; }
+    public void setTotalRdv(int totalRdv) { this.totalRdv = totalRdv; }
 
-    public int getNbNouveauxPatients() { return nbNouveauxPatients; }
-    public void setNbNouveauxPatients(int nbNouveauxPatients) { this.nbNouveauxPatients = nbNouveauxPatients; }
+    public int getTotalConsultations() { return totalConsultations; }
+    public void setTotalConsultations(int totalConsultations) { this.totalConsultations = totalConsultations; }
 
-    public int getNbRdvsTotal() { return nbRdvsTotal; }
-    public void setNbRdvsTotal(int nbRdvsTotal) { this.nbRdvsTotal = nbRdvsTotal; }
+    public double getTotalRevenues() { return totalRevenues; }
+    public void setTotalRevenues(double totalRevenues) { this.totalRevenues = totalRevenues; }
 
-    public int getNbRdvsRealises() { return nbRdvsRealises; }
-    public void setNbRdvsRealises(int nbRdvsRealises) { this.nbRdvsRealises = nbRdvsRealises; }
-
-    public int getNbRdvsAnnules() { return nbRdvsAnnules; }
-    public void setNbRdvsAnnules(int nbRdvsAnnules) { this.nbRdvsAnnules = nbRdvsAnnules; }
-
-    public double getChiffreAffaires() { return chiffreAffaires; }
-    public void setChiffreAffaires(double chiffreAffaires) { this.chiffreAffaires = chiffreAffaires; }
+    public double getTotalDettes() { return totalDettes; }
+    public void setTotalDettes(double totalDettes) { this.totalDettes = totalDettes; }
 
     public double getTotalCharges() { return totalCharges; }
     public void setTotalCharges(double totalCharges) { this.totalCharges = totalCharges; }
 
-    public double getBenefice() { return benefice; }
-    public void setBenefice(double benefice) { this.benefice = benefice; }
+    public int getRdvValides() { return rdvValides; }
+    public void setRdvValides(int rdvValides) { this.rdvValides = rdvValides; }
 
-    public String getTopMedecinNom() { return topMedecinNom; }
-    public void setTopMedecinNom(String topMedecinNom) { this.topMedecinNom = topMedecinNom; }
-
-    public int getTopMedecinNbConsultations() { return topMedecinNbConsultations; }
-    public void setTopMedecinNbConsultations(int topMedecinNbConsultations) { this.topMedecinNbConsultations = topMedecinNbConsultations; }
+    public int getRdvAnnules() { return rdvAnnules; }
+    public void setRdvAnnules(int rdvAnnules) { this.rdvAnnules = rdvAnnules; }
 
     @Override
     public String toString() {
         return "Statistiques{" +
-                "periode=" + periode +
-                ", chiffreAffaires=" + chiffreAffaires +
-                ", benefice=" + benefice +
-                ", nbPatientsTotal=" + nbPatientsTotal +
+                "date=" + dateStatistique +
+                ", totalRevenues=" + totalRevenues +
                 '}';
     }
 }
