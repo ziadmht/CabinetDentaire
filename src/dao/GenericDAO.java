@@ -2,12 +2,15 @@ package dao;
 
 import model.BaseEntity;
 import java.util.List;
-import java.util.Optional;
 
+/**
+ * Interface générique CRUD pour tous les DAOs
+ * Respecte le pattern DAO
+ */
 public interface GenericDAO<T extends BaseEntity> {
-    void create(T entity);
-    Optional<T> findById(int id);
-    List<T> findAll();
+    void save(T entity);
     void update(T entity);
     void delete(int id);
+    T findById(int id);
+    List<T> findAll();
 }
